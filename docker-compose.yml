@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      PROD: "true"
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: amsa
+      DB_NAME: postgres
+    depends_on:
+      - db
+
+  db:
+    image: postgres:18.1-alpine
+    environment:
+      POSTGRES_PASSWORD: amsa
+    volumes:
+      - ./db-data:/var/lib/postgresql

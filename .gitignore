@@ -285,3 +285,7 @@ pyrightconfig.json
 
 # CUSTOM
 *.db
+
+
+# coses afegides per lluc
+db-data/
